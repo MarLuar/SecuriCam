@@ -1,0 +1,29 @@
+# ESP32 Firmware sensitive files
+esp32-firmware/esp32_security_system/wifi_config.h
+esp32-firmware/esp32_security_system/secrets.h
+
+# Build artifacts
+*.bin
+*.elf
+*.map
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Android build files (if not already ignored)
+android-app/build/
+android-app/.gradle/
+android-app/local.properties
+*.apk
+
+# Gradle wrapper and build artifacts
+.gradle/
+build/
+local.properties

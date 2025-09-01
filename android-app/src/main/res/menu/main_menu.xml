@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_refresh"
+        android:icon="@android:drawable/ic_menu_rotate"
+        android:title="Refresh Stream"
+        app:showAsAction="ifRoom"
+        android:orderInCategory="1" />
+
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:title="Settings"
+        app:showAsAction="ifRoom"
+        android:orderInCategory="2" />
+
+    <item
+        android:id="@+id/action_camera_settings"
+        android:icon="@android:drawable/ic_menu_camera"
+        android:title="Camera Settings"
+        app:showAsAction="never"
+        android:orderInCategory="3" />
+
+    <item
+        android:id="@+id/action_clear_motion"
+        android:icon="@android:drawable/ic_menu_close_clear_cancel"
+        android:title="Clear Motion Alert"
+        app:showAsAction="never"
+        android:orderInCategory="4" />
+
+</menu>
