@@ -30,4 +30,11 @@
         app:showAsAction="never"
         android:orderInCategory="4" />
 
+    <item
+        android:id="@+id/action_identify_attendance"
+        android:icon="@android:drawable/ic_menu_search"
+        android:title="Identify (Attendance)"
+        app:showAsAction="never"
+        android:orderInCategory="5" />
+
 </menu>

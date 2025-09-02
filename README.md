@@ -32,6 +32,14 @@ It's like having a security guard that never sleeps and always asks for your opi
 - Adjustable sensitivity settings
 - Only triggers on actual motion (not shadows or lighting changes)
 
+### 🆕 **Automated Face Recognition & Attendance Integration**
+- **NEW**: Automatic face recognition when motion is detected
+- Integrates with attendance system for student/staff identification
+- Real-time photo capture from livestream for analysis
+- Automatic identification of known persons from attendance database
+- Reduces false alarms by recognizing familiar faces
+- Seamless integration with existing attendance servers
+
 ### Evidence Collection
 - Automatically saves 30 timestamped photos when motion is detected
 - All evidence stored locally on SD card
@@ -39,8 +47,9 @@ It's like having a security guard that never sleeps and always asks for your opi
 
 ### Interactive Alerts
 - Real-time notifications to your Android phone
-- Ask you to identify if detected person is known
-- Simple "Yes/No" interface for quick decisions
+- **Enhanced**: Automatic identification before manual confirmation
+- Smart alerts that show person details if recognized
+- Simple "Yes/No" interface for quick decisions when auto-ID fails
 
 ### SMS Notifications
 - Sends text message alerts when strangers are detected

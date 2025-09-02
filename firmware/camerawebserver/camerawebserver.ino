@@ -16,8 +16,8 @@
       // ===========================
       // Enter your WiFi credentials
       // ===========================
-      const char *ssid = "koogs";
-      const char *password = "koogsthegrouper";
+      const char *ssid = "TP-Link_59A3";
+      const char *password = "26282169";
 
       // ===========================
       // Video Recording Variables
@@ -182,7 +182,7 @@
             s->set_framesize(s, FRAMESIZE_VGA);  // VGA for recording balance
           } else {
             s->set_framesize(s, FRAMESIZE_CIF);  // CIF without PSRAM
-          }
+          }   
           // Optimize for recording speed
           s->set_quality(s, 18);  // Lower quality = faster processing
           s->set_agc_gain(s, 0);  // Disable AGC for consistent timing

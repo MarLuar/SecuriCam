@@ -13,12 +13,45 @@ import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AlertDialog;
 import okhttp3.*;
+import com.security.esp32cam.integration.IntegrationClient;
+import com.security.esp32cam.services.FaceRecognitionService;
 import java.io.IOException;
 import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 
 public class MainActivity extends AppCompatActivity {
+
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.main_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(android.view.MenuItem item) {
+        int id = item.getItemId();
+        if (id == R.id.action_refresh) {
+            resumeMainStream();
+            return true;
+        } else if (id == R.id.action_settings) {
+            Intent intent = new Intent(this, SettingsActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_camera_settings) {
+            Intent intent = new Intent(this, CameraSettingsActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (id == R.id.action_clear_motion) {
+            clearMotionAlertOnESP32();
+            Toast.makeText(this, "Motion alert cleared", Toast.LENGTH_SHORT).show();
+            return true;
+        } else if (id == R.id.action_identify_attendance) {
+            identifyViaAttendance();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
 
     private static final String TAG = "ESP32SecurityApp";
 
@@ -37,7 +70,9 @@ public class MainActivity extends AppCompatActivity {
     private Button buttonKnownPerson;
     private Button buttonUnknownPerson;
 
-    private OkHttpClient httpClient;
+private OkHttpClient httpClient;
+    private IntegrationClient integrationClient;
+    private FaceRecognitionService faceRecognitionService;
     private boolean isRecording = false;
     private Handler motionPollingHandler;
     private Runnable motionPollingRunnable;
@@ -48,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int STATUS_RESET_DELAY = 60000; // Reset status after 1 minute
     private boolean isDialogCurrentlyShowing = false; // Track if motion dialog is currently displayed
     private AlertDialog currentMotionDialog = null; // Reference to current dialog
+    private boolean isAutoFaceRecognitionEnabled = true; // Enable automatic face recognition on motion
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,8 +119,12 @@ public class MainActivity extends AppCompatActivity {
         buttonKnownPerson = findViewById(R.id.buttonKnownPerson);
         buttonUnknownPerson = findViewById(R.id.buttonUnknownPerson);
 
-        // Initialize HTTP client for video recording commands
+// Initialize HTTP client for video recording commands
         httpClient = new OkHttpClient();
+        // Initialize integration client for Attendance server
+        integrationClient = new IntegrationClient(this, httpClient);
+        // Initialize face recognition service
+        faceRecognitionService = new FaceRecognitionService(this, httpClient);
 
         // Initialize recording status
         updateRecordingStatus(false);
@@ -245,6 +285,40 @@ public class MainActivity extends AppCompatActivity {
         cameraWebView.loadDataWithBaseURL("http://" + esp32Ip + ":81/", streamHtml, "text/html", "UTF-8", null);
         statusText.setText("Live stream loading from " + esp32Ip + ":81/stream");
     }
+// Identify current person via Attendance server (menu action)
+    private void identifyViaAttendance() {
+        SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
+        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        Toast.makeText(this, "🔎 Identifying via Attendance...", Toast.LENGTH_SHORT).show();
+        integrationClient.identifyCurrentFromEsp32(esp32Ip, new Callback() {
+            @Override public void onFailure(Call call, java.io.IOException e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "❌ Identify failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+            @Override public void onResponse(Call call, Response response) throws java.io.IOException {
+                String body = response.body() != null ? response.body().string() : "";
+                response.close();
+                runOnUiThread(() -> {
+                    if (response.isSuccessful() && body.contains("\"is_known_person\": true")) {
+                        String name = "Known person";
+                        int idx = body.indexOf("\"name\":");
+                        if (idx >= 0) {
+                            int start = body.indexOf('"', idx + 7);
+                            int end = body.indexOf('"', start + 1);
+                            if (start >= 0 && end > start) name = body.substring(start + 1, end);
+                        }
+                        Toast.makeText(MainActivity.this, "✅ Identified: " + name, Toast.LENGTH_LONG).show();
+                        motionDetectionStatus.setText("Identified: " + name);
+                        motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_green_light));
+                    } else {
+                        Toast.makeText(MainActivity.this, "🚨 Unknown person (Attendance)", Toast.LENGTH_LONG).show();
+                        motionDetectionStatus.setText("UNKNOWN PERSON!");
+                        motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_red_light));
+                    }
+                });
+            }
+        });
+    }
+
     private void loadStaticImageWithRefresh(String esp32Ip, String endpoint) {
         String imageUrl = "http://" + esp32Ip + endpoint;
         statusText.setText("Loading camera from: " + endpoint);
@@ -738,11 +812,34 @@ public class MainActivity extends AppCompatActivity {
                         boolean buttonsCurrentlyEnabled = buttonKnownPerson.isEnabled();
                         Log.d(TAG, "[MOTION ANALYSIS] Current buttons enabled: " + buttonsCurrentlyEnabled);
 
-                        // Enable motion detection buttons instead of showing dialog
+                        // Enable motion detection buttons and trigger automatic face recognition
                         if (shouldShowDialog) {
                             Log.i(TAG, "[MOTION TRIGGER] MOTION DETECTED! Enabling UI buttons via: " + matchedMethod);
                             Toast.makeText(MainActivity.this, "🚨 MOTION DETECTED! (" + matchedMethod + ")", Toast.LENGTH_LONG).show();
-                            updateMotionDetectionUI(true);
+updateMotionDetectionUI(true);
+                            
+                            // NEW: Trigger automatic face recognition from livestream
+                            if (isAutoFaceRecognitionEnabled) {
+                                triggerAutoFaceRecognition();
+                            }
+                            
+                            // Query Attendance server for recent recognition context (non-blocking)
+                            try {
+                                integrationClient.checkRecentRecognition(30, new Callback() {
+                                    @Override public void onFailure(Call call, java.io.IOException e) { /* ignore */ }
+                                    @Override public void onResponse(Call call, Response response) throws java.io.IOException {
+                                        String body = response.body() != null ? response.body().string() : "";
+                                        response.close();
+                                        if (response.isSuccessful() && body.contains("known_person_detected\": true")) {
+                                            runOnUiThread(() -> {
+                                                Toast.makeText(MainActivity.this, "✅ Known person (Attendance)", Toast.LENGTH_LONG).show();
+                                                motionDetectionStatus.setText("Known person (Attendance)");
+                                                motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_green_light));
+                                            });
+                                        }
+                                    }
+                                });
+                            } catch (Exception ex) { /* ignore */ }
                         } else {
                             Log.d(TAG, "[MOTION TRIGGER] No motion detected - keeping buttons disabled");
                             // Only show this occasionally to avoid spam
@@ -1003,6 +1100,90 @@ public class MainActivity extends AppCompatActivity {
         });
     }
     
+    /**
+     * Triggers automatic face recognition from the livestream when motion is detected
+     * This is the core of the attendance system integration
+     */
+    private void triggerAutoFaceRecognition() {
+        Log.d(TAG, "[AUTO FACE RECOGNITION] Starting automatic face recognition from livestream");
+        Toast.makeText(this, "🤖 Auto-identifying person...", Toast.LENGTH_SHORT).show();
+        
+        // Use the face recognition service to identify person from livestream
+        faceRecognitionService.identifyPersonFromLivestream(cameraWebView, new FaceRecognitionService.FaceRecognitionCallback() {
+            @Override
+            public void onProcessingStarted() {
+                runOnUiThread(() -> {
+                    motionDetectionStatus.setText("🔄 Analyzing photo...");
+                    motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_orange_light));
+                });
+            }
+
+            @Override
+            public void onPersonIdentified(FaceRecognitionService.PersonInfo person) {
+                Log.i(TAG, "[AUTO FACE RECOGNITION] Person identified: " + person.toString());
+                runOnUiThread(() -> {
+                    String displayText = person.isStudent ? 
+                        String.format("✅ Student: %s (ID: %s)", person.name, person.studentId) :
+                        String.format("✅ Known: %s (%.0f%% confidence)", person.name, person.confidence * 100);
+                    
+                    Toast.makeText(MainActivity.this, "✅ Known person identified: " + person.name, Toast.LENGTH_LONG).show();
+                    motionDetectionStatus.setText(displayText);
+                    motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_green_light));
+                    
+                    // Automatically handle as known person
+                    motionStatus.setText("Person recognized (Auto)");
+                    motionStatus.setTextColor(getResources().getColor(android.R.color.holo_green_light));
+                    alarmStatus.setText("No Alert");
+                    alarmStatus.setTextColor(getResources().getColor(android.R.color.holo_green_light));
+                    
+                    // Send decision to ESP32
+                    sendDecisionToESP32(true); // true = known person
+                    
+                    // Clear the motion alert and disable UI
+                    clearMotionAlertOnESP32();
+                    updateMotionDetectionUI(false);
+                    scheduleStatusReset();
+                });
+            }
+
+            @Override
+            public void onUnknownPersonDetected(int unknownFaces) {
+                Log.i(TAG, "[AUTO FACE RECOGNITION] Unknown person detected, faces: " + unknownFaces);
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "⚠️ Unknown person detected - Manual identification required", Toast.LENGTH_LONG).show();
+                    motionDetectionStatus.setText("❓ Unknown person - Please identify");
+                    motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_orange_light));
+                    
+                    // Keep buttons enabled for manual identification
+                });
+            }
+
+            @Override
+            public void onNoFacesDetected() {
+                Log.i(TAG, "[AUTO FACE RECOGNITION] No faces detected in livestream");
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "ℹ️ No faces detected - Please position camera properly", Toast.LENGTH_SHORT).show();
+                    motionDetectionStatus.setText("❓ Motion detected but no faces found");
+                    motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_orange_light));
+                    
+                    // Keep buttons enabled for manual identification
+                });
+            }
+
+            @Override
+            public void onError(String error) {
+                Log.e(TAG, "[AUTO FACE RECOGNITION] Error: " + error);
+                runOnUiThread(() -> {
+                    Toast.makeText(MainActivity.this, "❌ Face recognition error: " + error, Toast.LENGTH_LONG).show();
+                    motionDetectionStatus.setText("❌ Auto-identification failed - Please identify manually");
+                    motionDetectionStatus.setTextColor(getResources().getColor(android.R.color.holo_red_light));
+                    
+                    // Keep buttons enabled for manual identification
+                });
+            }
+        });
+    }
+
     /**
      * Sends the user's decision (known/unknown person) to the ESP32
      * @param isKnown true if the person is known, false if unknown
