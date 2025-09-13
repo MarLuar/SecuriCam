@@ -52,6 +52,14 @@ esp32-security-system/
 │       ├── 📄 WINDOWS_SETUP.md     # Detailed Windows setup
 │       └── 📄 requirements_windows.txt # Windows Python requirements
 │
+├── 📁 facial-recognition/          # Advanced facial recognition system
+│   ├── 📄 README.md                # Facial recognition system guide
+│   ├── 📁 esp32-cam/               # ESP32-CAM firmware for face recognition
+│   ├── 📁 server/                  # Full server system with database
+│   ├── 📁 portable/                # Lightweight standalone system
+│   ├── 📁 scripts/                 # Installation and testing utilities
+│   └── 📁 docs/                    # Facial recognition documentation
+│
 ├── 📁 firmware/                    # ESP32 firmware code
 │   └── 📁 camerawebserver/         # ESP32-CAM web server firmware
 │       └── 📄 camerawebserver.ino  # Main ESP32 Arduino sketch

@@ -32,13 +32,15 @@ It's like having a security guard that never sleeps and always asks for your opi
 - Adjustable sensitivity settings
 - Only triggers on actual motion (not shadows or lighting changes)
 
-### 🆕 **Automated Face Recognition & Attendance Integration**
-- **NEW**: Automatic face recognition when motion is detected
-- Integrates with attendance system for student/staff identification
-- Real-time photo capture from livestream for analysis
-- Automatic identification of known persons from attendance database
-- Reduces false alarms by recognizing familiar faces
-- Seamless integration with existing attendance servers
+### 🆕 **Advanced Facial Recognition System**
+- **NEW**: Complete facial recognition integration with multiple deployment options
+- **ESP32-CAM Integration**: Direct camera streaming to facial recognition system
+- **Standalone Systems**: Portable and server-based facial recognition options
+- **Web Interface**: Easy face management through browser interface
+- **Real-time Processing**: Live camera feed with instant face recognition
+- **Privacy-First**: All processing done locally, no cloud services
+- **Smart Alerts**: Only send notifications for unrecognized faces
+- **Evidence Correlation**: Link face recognition results with security events
 
 ### Evidence Collection
 - Automatically saves 30 timestamped photos when motion is detected

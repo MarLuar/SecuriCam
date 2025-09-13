@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32-CAM Face Recognition Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">
+                <i class="fas fa-video"></i> ESP32-CAM Face Recognition
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('dashboard') }}">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('manage_faces') }}">
+                            <i class="fas fa-users"></i> Manage Faces
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('settings') }}">
+                            <i class="fas fa-cog"></i> Settings
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <span class="navbar-text me-3">
+                            <i class="fas fa-clock"></i> {{ current_time.strftime('%Y-%m-%d %H:%M:%S') }}
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">{{ stats.total_detections or 0 }}</h4>
+                                <p class="card-text">Total Detections</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-camera fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">{{ (stats.total_faces or 0) - (stats.total_unknown or 0) }}</h4>
+                                <p class="card-text">Known Faces</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-user-check fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">{{ stats.total_unknown or 0 }}</h4>
+                                <p class="card-text">Unknown Faces</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-user-question fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h4 class="card-title">{{ known_faces|length }}</h4>
+                                <p class="card-text">Registered Faces</p>
+                            </div>
+                            <div class="align-self-center">
+                                <i class="fas fa-address-book fa-2x"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Recent Recognition Results -->
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-history"></i> Recent Recognition Results
+                        </h5>
+                        <button class="btn btn-sm btn-outline-primary" onclick="refreshResults()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        {% if recent_results %}
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Faces Detected</th>
+                                            <th>Recognized</th>
+                                            <th>Unknown</th>
+                                            <th>Processing Time</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="results-table">
+                                        {% for result in recent_results %}
+                                        <tr>
+                                            <td>{{ result.timestamp }}</td>
+                                            <td>
+                                                <span class="badge bg-primary">{{ result.faces_detected }}</span>
+                                            </td>
+                                            <td>
+                                                {% if result.recognized_faces %}
+                                                    {% for face in result.recognized_faces %}
+                                                        <span class="badge bg-success me-1" title="Confidence: {{ (face.confidence * 100)|round(1) }}%">
+                                                            {{ face.name }}
+                                                        </span>
+                                                    {% endfor %}
+                                                {% else %}
+                                                    <span class="text-muted">None</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                {% if result.unknown_faces > 0 %}
+                                                    <span class="badge bg-warning">{{ result.unknown_faces }}</span>
+                                                {% else %}
+                                                    <span class="text-muted">0</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>{{ result.processing_time_ms }}ms</td>
+                                            <td>
+                                                <a href="{{ url_for('serve_image', filename=result.image_path.split('/')[-1]) }}" 
+                                                   class="btn btn-sm btn-outline-primary" target="_blank" title="View Image">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        {% else %}
+                            <div class="text-center py-4">
+                                <i class="fas fa-camera fa-3x text-muted mb-3"></i>
+                                <p class="text-muted">No recognition results yet. Waiting for ESP32-CAM images...</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- System Status & Known Faces -->
+            <div class="col-lg-4">
+                <!-- System Status -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-server"></i> System Status
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="system-info">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Status:</span>
+                                <span class="badge bg-success">Online</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Avg Processing Time:</span>
+                                <span>{{ (stats.avg_processing_time or 0)|round(0) }}ms</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Known Faces:</span>
+                                <span>{{ known_faces|length }}</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span>Debug Mode:</span>
+                                <span class="badge bg-{{ 'warning' if debug_mode else 'secondary' }}">
+                                    {{ 'ON' if debug_mode else 'OFF' }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Most Frequent Faces -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-star"></i> Most Frequent Faces
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        {% if stats.frequent_faces %}
+                            <div class="list-group list-group-flush">
+                                {% for face in stats.frequent_faces[:5] %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    <div>
+                                        <i class="fas fa-user-circle me-2"></i>
+                                        {{ face.name }}
+                                    </div>
+                                    <span class="badge bg-primary rounded-pill">{{ face.count }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <div class="text-center py-3">
+                                <i class="fas fa-users fa-2x text-muted mb-2"></i>
+                                <p class="text-muted mb-0">No face data available</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-bolt"></i> Quick Actions
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-2">
+                                <a href="{{ url_for('add_face') }}" class="btn btn-success w-100">
+                                    <i class="fas fa-user-plus"></i> Add New Face
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <button class="btn btn-info w-100" onclick="reloadFaces()">
+                                    <i class="fas fa-sync-alt"></i> Reload Faces
+                                </button>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="{{ url_for('manage_faces') }}" class="btn btn-warning w-100">
+                                    <i class="fas fa-edit"></i> Manage Faces
+                                </a>
+                            </div>
+                            <div class="col-md-3 mb-2">
+                                <a href="{{ url_for('settings') }}" class="btn btn-secondary w-100">
+                                    <i class="fas fa-cog"></i> Settings
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    
+    <script>
+        // Auto-refresh functionality
+        let autoRefreshInterval;
+        
+        function startAutoRefresh() {
+            autoRefreshInterval = setInterval(refreshResults, 30000); // Refresh every 30 seconds
+        }
+        
+        function stopAutoRefresh() {
+            if (autoRefreshInterval) {
+                clearInterval(autoRefreshInterval);
+            }
+        }
+        
+        function refreshResults() {
+            fetch('/api/recent_results?limit=20')
+                .then(response => response.json())
+                .then(data => {
+                    updateResultsTable(data.results);
+                })
+                .catch(error => console.error('Error refreshing results:', error));
+        }
+        
+        function updateResultsTable(results) {
+            const tbody = document.getElementById('results-table');
+            if (!tbody) return;
+            
+            tbody.innerHTML = '';
+            results.forEach(result => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${result.timestamp}</td>
+                    <td><span class="badge bg-primary">${result.faces_detected}</span></td>
+                    <td>
+                        ${result.recognized_faces.map(face => 
+                            `<span class="badge bg-success me-1" title="Confidence: ${(face.confidence * 100).toFixed(1)}%">
+                                ${face.name}
+                            </span>`
+                        ).join('') || '<span class="text-muted">None</span>'}
+                    </td>
+                    <td>
+                        ${result.unknown_faces > 0 ? 
+                            `<span class="badge bg-warning">${result.unknown_faces}</span>` : 
+                            '<span class="text-muted">0</span>'
+                        }
+                    </td>
+                    <td>${result.processing_time_ms}ms</td>
+                    <td>
+                        <a href="/images/${result.image_path.split('/').pop()}" 
+                           class="btn btn-sm btn-outline-primary" target="_blank" title="View Image">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        function reloadFaces() {
+            fetch('/api/reload_faces', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        location.reload();
+                    } else {
+                        alert('Error: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error reloading faces:', error);
+                    alert('Error reloading faces');
+                });
+        }
+        
+        // Start auto-refresh when page loads
+        document.addEventListener('DOMContentLoaded', startAutoRefresh);
+        
+        // Stop auto-refresh when page is about to unload
+        window.addEventListener('beforeunload', stopAutoRefresh);
+    </script>
+</body>
+</html>

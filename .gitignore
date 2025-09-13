@@ -27,3 +27,31 @@ android-app/local.properties
 .gradle/
 build/
 local.properties
+
+# Image files and face data (never commit personal photos)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.webp
+*.tiff
+*.ico
+
+# Face recognition data and models
+facial-recognition/*/faces/
+facial-recognition/*/face_data/
+facial-recognition/*/images/
+facial-recognition/*/photos/
+facial-recognition/*/debug_*.jpg
+facial-recognition/*/debug_*.png
+facial-recognition/*/test_*.jpg
+facial-recognition/*/test_*.png
+facial-recognition/*/*.db
+facial-recognition/*/database/
+
+# Python cache and logs
+facial-recognition/*/__pycache__/
+facial-recognition/*/*.pyc
+facial-recognition/*/*.log
+facial-recognition/*/*.sqlite

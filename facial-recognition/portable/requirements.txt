@@ -1,0 +1,63 @@
+# ESP32-CAM Facial Recognition Server Requirements
+# Core web framework
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# Image processing and computer vision
+opencv-python==4.8.1.78
+Pillow==10.0.1
+numpy==1.24.3
+
+# Face recognition
+face-recognition==1.3.0
+dlib==19.24.2
+
+# Database
+sqlite3  # Built into Python
+
+# System monitoring and utilities
+psutil==5.9.6
+pathlib  # Built into Python (Python 3.4+)
+
+# HTTP client for testing
+requests==2.31.0
+
+# Telegram bot integration
+python-telegram-bot==20.7
+
+# Development and testing
+pytest==7.4.3
+pytest-flask==1.2.0
+
+# Optional: Email notifications
+# Uncomment if you want to enable email notifications
+# smtplib  # Built into Python
+# email  # Built into Python
+
+# Optional: Enhanced image processing
+# scikit-image==0.21.0
+# matplotlib==3.7.2
+
+# Optional: Machine learning enhancements
+# tensorflow==2.13.0
+# torch==2.0.1
+# torchvision==0.15.2
+
+# System dependencies (install via system package manager):
+# For Ubuntu/Debian:
+# sudo apt-get update
+# sudo apt-get install python3-dev python3-pip
+# sudo apt-get install libopencv-dev python3-opencv
+# sudo apt-get install cmake
+# sudo apt-get install libffi-dev libssl-dev
+# sudo apt-get install build-essential
+# sudo apt-get install libdlib-dev
+
+# For face_recognition to work properly, you may need:
+# sudo apt-get install cmake libboost-all-dev
+
+# Note: dlib compilation requires significant memory (4GB+ recommended)
+# If you encounter memory issues during installation, try:
+# pip install --no-cache-dir dlib
+# or use pre-compiled wheels:
+# pip install dlib --find-links https://github.com/charlielito/dlib-wheels/releases
