@@ -1,0 +1,50 @@
+MIT License
+
+Copyright (c) 2024 ESP32 Security System Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Additional Terms for Educational Use
+
+This project is specifically designed for educational purposes and DIY learning.
+
+### Permitted Uses:
+- Personal and educational use
+- Learning electronics and IoT development
+- Non-commercial modifications and improvements
+- Sharing improvements back to the community
+
+### Restrictions:
+- Commercial sale or distribution requires explicit permission
+- Must not be used for illegal surveillance or privacy violations
+- Respect local laws regarding security cameras and recording
+- Credit must be given to original contributors
+
+### Safety Notice:
+This project involves electronic components and potentially hazardous voltages.
+Always follow proper safety procedures and electrical safety guidelines.
+The authors are not responsible for any damage or injury resulting from the
+construction or use of this system.
+
+### Privacy Notice:
+This system is designed to operate locally without cloud dependencies to
+protect your privacy. Users are responsible for ensuring their use complies
+with local privacy and surveillance laws.
