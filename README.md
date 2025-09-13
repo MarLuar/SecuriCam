@@ -88,19 +88,25 @@ It's like having a security guard that never sleeps and always asks for your opi
 
 ## Project Structure
 
+> 📋 **For complete project organization details, see [STRUCTURE.md](STRUCTURE.md)**
+
 ```
 esp32-security-system/
-├── 📁 docs/                    # All documentation (you are here!)
-│   ├── setup/                  # Step-by-step setup guides
-│   ├── hardware/               # Wiring diagrams and component info
-│   ├── software/               # Arduino and Android app guides  
-│   ├── troubleshooting/        # Problem solving guides
-│   └── technical/              # Advanced technical information
-├── 📁 firmware/                # ESP32 camera code
-├── 📁 android-app/            # Mobile app source code
-├── 📁 pir_test/               # Testing code for motion sensor
-├── 📁 sim800l_test/           # Testing code for SMS module
-└── 📄 README.md               # This file!
+├── 📄 README.md                    # Main project documentation (this file)
+├── 📄 STRUCTURE.md                 # Complete project organization guide
+├── 📁 firmware/                    # ESP32 camera firmware
+├── 📁 android-app/                 # Mobile application
+├── 📁 integration/                 # Python face recognition integration
+├── 📁 scripts/                     # Platform-specific utility scripts
+│   ├── linux/                     # Linux/Unix scripts
+│   └── windows/                    # Windows scripts and installers
+├── 📁 documentation/               # Organized setup and platform guides
+│   ├── setup/                      # Configuration and setup guides
+│   └── windows/                    # Windows-specific documentation
+├── 📁 hardware/diagrams/           # Circuit diagrams and schematics
+├── 📁 docs/hardware/               # Detailed hardware documentation
+├── 📁 pir_test/                    # Motion sensor testing
+└── 📁 sim800l_test/               # GSM module testing
 ```
 
 ## Quick Start Guide
