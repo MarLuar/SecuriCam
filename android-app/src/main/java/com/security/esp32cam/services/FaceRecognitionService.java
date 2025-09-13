@@ -197,7 +197,8 @@ public class FaceRecognitionService {
 
             // Parse JSON response
             JSONObject json = new JSONObject(responseBody);
-            boolean success = json.optBoolean("success", false);
+            String status = json.optString("status", "");
+            boolean success = "success".equals(status);
             
             if (!success) {
                 String error = json.optString("error", "Unknown error");
@@ -207,7 +208,9 @@ public class FaceRecognitionService {
 
             int facesDetected = json.optInt("faces_detected", 0);
             int unknownFaces = json.optInt("unknown_faces", 0);
-            boolean isKnownPerson = json.optBoolean("is_known_person", false);
+            // Determine if person is known based on recognized_faces array
+            JSONArray recognizedFaces = json.optJSONArray("recognized_faces");
+            boolean isKnownPerson = recognizedFaces != null && recognizedFaces.length() > 0;
 
             Log.d(TAG, String.format("Recognition result - Faces: %d, Unknown: %d, Known: %b", 
                   facesDetected, unknownFaces, isKnownPerson));
@@ -222,10 +225,9 @@ public class FaceRecognitionService {
                 return;
             }
 
-            // Parse recognized persons
-            JSONArray recognizedPersons = json.optJSONArray("recognized_persons");
-            if (recognizedPersons != null && recognizedPersons.length() > 0) {
-                JSONObject firstPerson = recognizedPersons.getJSONObject(0);
+            // Parse recognized faces (correct field name from server)
+            if (recognizedFaces != null && recognizedFaces.length() > 0) {
+                JSONObject firstPerson = recognizedFaces.getJSONObject(0);
                 PersonInfo person = parsePersonInfo(firstPerson);
                 callback.onPersonIdentified(person);
             } else {

@@ -11,7 +11,7 @@ from datetime import datetime
 import argparse
 
 # Configuration
-ESP32_IP = "172.20.10.2"  # Default ESP32 IP
+ESP32_IP = "10.210.171.192"  # Default ESP32 IP
 ATTENDANCE_SERVER_URL = "http://127.0.0.1:5003"
 API_KEY = "test-laptop-key-123"
 

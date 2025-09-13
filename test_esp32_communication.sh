@@ -3,7 +3,7 @@
 # Test ESP32 Communication Script
 # This script helps debug communication issues with the ESP32
 
-ESP32_IP="172.20.10.2"  # Change this to your ESP32's IP address
+ESP32_IP="10.210.171.192"  # Change this to your ESP32's IP address
 
 echo "🔧 ESP32 Communication Test"
 echo "=========================="

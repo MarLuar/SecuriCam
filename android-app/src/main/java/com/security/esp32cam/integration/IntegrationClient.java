@@ -30,12 +30,13 @@ public class IntegrationClient {
 
     private String getAttendanceServerUrl() {
         SharedPreferences prefs = context.getSharedPreferences("ESP32Settings", Context.MODE_PRIVATE);
-        return prefs.getString("attendance_server_url", "http://192.168.0.100:5003");
+        // Updated to match ESP32 bridge configuration
+        return prefs.getString("attendance_server_url", "http://127.0.0.1:5003");
     }
 
     private String getApiKey() {
-        SharedPreferences prefs = context.getSharedPreferences("ESP32Settings", Context.MODE_PRIVATE);
-        return prefs.getString("attendance_api_key", "test-laptop-key-123");
+        // Updated to match ESP32 bridge API key
+        return "test-laptop-key-123";
     }
 
     public void checkRecentRecognition(int windowSeconds, Callback callback) {
@@ -48,7 +49,8 @@ public class IntegrationClient {
     }
 
     public void identifyCurrent(byte[] jpegBytes, Callback callback) {
-        String url = getAttendanceServerUrl() + "/api/security/identify_current";
+        // Updated to use same endpoint as ESP32 bridge
+        String url = getAttendanceServerUrl() + "/upload";
         RequestBody fileBody = RequestBody.create(MediaType.parse("image/jpeg"), jpegBytes);
         RequestBody body = new MultipartBody.Builder()
                 .setType(MultipartBody.FORM)

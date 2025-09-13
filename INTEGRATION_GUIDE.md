@@ -24,7 +24,7 @@ This document describes the complete integration between the ESP32-based SecuriC
 
 ### 1. ESP32 Security System
 - **Hardware:** ESP32-CAM, PIR motion sensor (GPIO 12), Buzzer (GPIO 14)
-- **IP Address:** Default `172.20.10.2` (configurable)
+- **IP Address:** Default `10.210.171.192` (configurable)
 - **Key Features:**
   - Automatic PIR motion detection
   - Camera capture and streaming
@@ -192,7 +192,7 @@ REQUIRE_API_KEY = True
 ### Automated Testing
 Run the integration test script:
 ```bash
-python test_integration.py --esp32-ip 172.20.10.2 --attendance-url http://127.0.0.1:5003
+python test_integration.py --esp32-ip 10.210.171.192 --attendance-url http://127.0.0.1:5003
 ```
 
 ### Manual Testing

@@ -16,8 +16,8 @@
       // ===========================
       // Enter your WiFi credentials
       // ===========================
-      const char *ssid = "TP-Link_59A3";
-      const char *password = "26282169";
+      const char *ssid = "Redmi Note 13";
+      const char *password = "Imo mama blue";
 
       // ===========================
       // Video Recording Variables
@@ -26,8 +26,8 @@
       bool sdCardAvailable = false; // Global SD Card status
       File videoFile;
       String currentVideoFileName = "";
-      unsigned long recordingStartTime = 0;
-      int frameCount = 0;
+      unsigned long recordingStartTime = 0; 
+      int frameCount = 0; 
       int videoFileIndex = 1;
       const int maxFramesPerFile = 1000; // Split video every 1000 frames
 
@@ -125,7 +125,7 @@
         config.pin_pwdn = PWDN_GPIO_NUM;
         config.pin_reset = RESET_GPIO_NUM;
         config.xclk_freq_hz = 20000000;
-        config.frame_size = FRAMESIZE_SVGA;  // Reduced from UXGA for faster recording
+        config.frame_size = FRAMESIZE_VGA;  // VGA for best balance of quality and performance
         config.pixel_format = PIXFORMAT_JPEG;  // for streaming
         //config.pixel_format = PIXFORMAT_RGB565; // for face detection/recognition
         config.grab_mode = CAMERA_GRAB_LATEST;  // Get latest frame, skip old ones
@@ -198,9 +198,13 @@
         s->set_vflip(s, 1);
       #endif
 
-      // Setup LED FLash if LED pin is defined in camera_pins.h
+      // Setup LED Flash if LED pin is defined in camera_pins.h
       #if defined(LED_GPIO_NUM)
         setupLedFlash();
+        // Hardcode flash LED to stay ON constantly for better face recognition
+        pinMode(LED_GPIO_NUM, OUTPUT);
+        digitalWrite(LED_GPIO_NUM, HIGH);  // Turn on flash LED permanently
+        Serial.printf("💡 Flash LED (GPIO %d) turned ON permanently for better lighting\n", LED_GPIO_NUM);
       #endif
 
         // Initialize PIR Motion Sensor

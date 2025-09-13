@@ -1,0 +1,25 @@
+# ESP32 Security System - Windows Python Dependencies
+
+# Core dependencies
+opencv-python>=4.5.0
+numpy>=1.19.0
+requests>=2.25.0
+flask>=2.0.0
+pillow>=8.0.0
+
+# Face recognition (may need Visual C++ Build Tools on Windows)
+face-recognition>=1.3.0
+dlib>=19.22.0
+
+# Optional: For better performance
+opencv-contrib-python>=4.5.0
+
+# Development dependencies (optional)
+pytest>=6.0.0
+black>=21.0.0
+
+# Installation notes:
+# 1. Install Python 3.8+ from python.org
+# 2. Run: pip install -r requirements_windows.txt
+# 3. If dlib/face-recognition fails, install Visual Studio Build Tools
+#    Download from: https://visualstudio.microsoft.com/visual-cpp-build-tools/

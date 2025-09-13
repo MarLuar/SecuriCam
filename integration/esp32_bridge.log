@@ -1,0 +1,177 @@
+2025-09-03 09:01:52,475 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 09:01:52,476 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 09:01:52,476 - __main__ - INFO - ==================================================
+2025-09-03 09:01:52,476 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 09:01:52,501 - __main__ - INFO - ESP32 connection check: HTTP 200
+2025-09-03 09:01:52,502 - __main__ - INFO -    ESP32: ✅ Connected
+2025-09-03 09:01:52,502 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 09:01:52,503 - __main__ - ERROR - Face recognition server connection failed: HTTPConnectionPool(host='127.0.0.1', port=5003): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7ad16aafd250>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-09-03 09:01:52,503 - __main__ - INFO -    Face Recognition: ❌ Failed
+2025-09-03 09:01:52,503 - __main__ - INFO - 3. Testing frame capture...
+2025-09-03 09:01:52,549 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:01:52,549 - __main__ - INFO -    Frame Capture: ✅ Success
+2025-09-03 09:01:52,549 - __main__ - INFO -    Frame size: (480, 640, 3)
+2025-09-03 09:01:52,549 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 09:01:53,639 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 09:01:53,641 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 09:01:53,641 - __main__ - INFO - ==================================================
+2025-09-03 09:01:53,642 - __main__ - INFO - ❌ Integration test failed. Please fix configuration issues.
+2025-09-03 09:02:21,118 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 09:02:21,118 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 09:02:21,119 - __main__ - INFO - ==================================================
+2025-09-03 09:02:21,119 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 09:02:26,125 - __main__ - ERROR - ESP32 connection failed: HTTPConnectionPool(host='172.20.10.2', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x771057afcec0>, 'Connection to 172.20.10.2 timed out. (connect timeout=5)'))
+2025-09-03 09:02:26,126 - __main__ - INFO -    ESP32: ❌ Failed
+2025-09-03 09:02:26,126 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 09:02:26,157 - __main__ - ERROR - Face recognition server connection failed: HTTPConnectionPool(host='192.168.0.100', port=5003): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x771057afd700>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-09-03 09:02:26,157 - __main__ - INFO -    Face Recognition: ❌ Failed
+2025-09-03 09:02:26,157 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 09:02:27,237 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 09:02:27,238 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 09:02:27,238 - __main__ - INFO - ==================================================
+2025-09-03 09:02:27,238 - __main__ - INFO - ❌ Integration test failed. Please fix configuration issues.
+2025-09-03 09:03:00,900 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 09:03:00,900 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 09:03:00,900 - __main__ - INFO - ==================================================
+2025-09-03 09:03:00,900 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 09:03:00,925 - __main__ - INFO - ESP32 connection check: HTTP 200
+2025-09-03 09:03:00,925 - __main__ - INFO -    ESP32: ✅ Connected
+2025-09-03 09:03:00,925 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 09:03:00,928 - __main__ - INFO - Face recognition server check: HTTP 200
+2025-09-03 09:03:00,928 - __main__ - INFO -    Face Recognition: ✅ Connected
+2025-09-03 09:03:00,928 - __main__ - INFO - 3. Testing frame capture...
+2025-09-03 09:03:00,966 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:03:00,966 - __main__ - INFO -    Frame Capture: ✅ Success
+2025-09-03 09:03:00,966 - __main__ - INFO -    Frame size: (480, 640, 3)
+2025-09-03 09:03:00,966 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 09:03:02,062 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 09:03:02,063 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 09:03:02,063 - __main__ - INFO - ==================================================
+2025-09-03 09:03:02,063 - __main__ - INFO - 🎉 Integration test successful! Ready to start monitoring.
+2025-09-03 09:04:09,230 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 09:04:09,230 - __main__ - INFO - 🚀 Starting ESP32 Security System - Face Recognition Integration
+2025-09-03 09:04:09,292 - __main__ - INFO - ESP32 connection check: HTTP 200
+2025-09-03 09:04:09,295 - __main__ - INFO - Face recognition server check: HTTP 200
+2025-09-03 09:04:09,295 - __main__ - INFO - ✅ All systems connected successfully!
+2025-09-03 09:04:09,295 - __main__ - INFO - 📡 Monitoring ESP32 at 192.168.0.105
+2025-09-03 09:04:09,295 - __main__ - INFO - 🧠 Face recognition server: http://127.0.0.1:5003
+2025-09-03 09:04:09,295 - __main__ - INFO - 💬 Telegram notifications enabled
+2025-09-03 09:04:09,295 - __main__ - INFO - 🔄 Starting motion detection monitoring...
+2025-09-03 09:04:09,321 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:04:09,367 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:04:12,314 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090409_372831.jpg', 'processing_time_ms': 2939, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:04:12.313584', 'total_time_ms': 2941, 'unknown_faces': 0}
+2025-09-03 09:04:12,314 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:04:12,332 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:04:42,805 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:04:42,833 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:04:45,218 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090442_837694.jpg', 'processing_time_ms': 2378, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:04:45.217014', 'total_time_ms': 2380, 'unknown_faces': 0}
+2025-09-03 09:04:45,218 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:04:45,234 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:05:03,493 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:05:03,535 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:05:06,070 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090503_538982.jpg', 'processing_time_ms': 2529, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:05:06.069020', 'total_time_ms': 2531, 'unknown_faces': 0}
+2025-09-03 09:05:06,070 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:05:06,113 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:05:26,500 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:05:26,553 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:05:30,423 - __main__ - INFO - Face recognition response: {'faces_detected': 1, 'filename': 'esp32cam_20250903_090526_557304.jpg', 'processing_time_ms': 2385, 'recognized_faces': [{'confidence': 0.43034166270910823, 'name': 'Mar LUar'}], 'status': 'success', 'timestamp': '2025-09-03T09:05:30.422764', 'total_time_ms': 3866, 'unknown_faces': 0}
+2025-09-03 09:05:30,423 - __main__ - INFO - ✅ Known person recognized: Mar LUar (43.03%)
+2025-09-03 09:05:31,473 - __main__ - INFO - Telegram notification sent for Mar LUar
+2025-09-03 09:05:31,491 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:05:58,059 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:05:58,130 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:06:00,475 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090558_134379.jpg', 'processing_time_ms': 2339, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:06:00.474576', 'total_time_ms': 2341, 'unknown_faces': 0}
+2025-09-03 09:06:00,475 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:06:00,495 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:06:08,587 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:06:08,692 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:06:11,464 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090608_696091.jpg', 'processing_time_ms': 2766, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:06:11.463105', 'total_time_ms': 2768, 'unknown_faces': 0}
+2025-09-03 09:06:11,464 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:06:11,481 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:06:40,062 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:06:40,091 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:06:42,670 - __main__ - INFO - Face recognition response: {'faces_detected': 1, 'filename': 'esp32cam_20250903_090640_094009.jpg', 'processing_time_ms': 2570, 'recognized_faces': [{'confidence': 0.5486215853766041, 'name': 'Mar LUar'}], 'status': 'success', 'timestamp': '2025-09-03T09:06:42.668955', 'total_time_ms': 2575, 'unknown_faces': 0}
+2025-09-03 09:06:42,670 - __main__ - INFO - ✅ Known person recognized: Mar LUar (54.86%)
+2025-09-03 09:06:43,818 - __main__ - INFO - Telegram notification sent for Mar LUar
+2025-09-03 09:06:43,838 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:07:10,267 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:07:10,294 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:07:10,421 - __main__ - INFO - Face recognition response: {'faces_detected': 1, 'filename': 'esp32cam_20250903_090710_298220.jpg', 'processing_time_ms': 118, 'recognized_faces': [{'confidence': 0.5110434710811891, 'name': 'Mar LUar'}], 'status': 'success', 'timestamp': '2025-09-03T09:07:10.420580', 'total_time_ms': 123, 'unknown_faces': 0}
+2025-09-03 09:07:10,421 - __main__ - INFO - ✅ Known person recognized: Mar LUar (51.10%)
+2025-09-03 09:07:11,573 - __main__ - INFO - Telegram notification sent for Mar LUar
+2025-09-03 09:07:11,589 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:07:43,984 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:07:44,015 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:07:46,522 - __main__ - INFO - Face recognition response: {'faces_detected': 1, 'filename': 'esp32cam_20250903_090744_021720.jpg', 'processing_time_ms': 2493, 'recognized_faces': [{'confidence': 0.5433265349437495, 'name': 'Mar LUar'}], 'status': 'success', 'timestamp': '2025-09-03T09:07:46.521368', 'total_time_ms': 2500, 'unknown_faces': 0}
+2025-09-03 09:07:46,523 - __main__ - INFO - ✅ Known person recognized: Mar LUar (54.33%)
+2025-09-03 09:07:47,734 - __main__ - INFO - Telegram notification sent for Mar LUar
+2025-09-03 09:07:47,749 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:08:46,795 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:08:46,843 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:08:49,267 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_090846_846281.jpg', 'processing_time_ms': 2419, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:08:49.266374', 'total_time_ms': 2420, 'unknown_faces': 0}
+2025-09-03 09:08:49,267 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:08:49,298 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:09:09,677 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:09:09,749 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:09:12,111 - __main__ - INFO - Face recognition response: {'faces_detected': 1, 'filename': 'esp32cam_20250903_090909_753768.jpg', 'processing_time_ms': 2351, 'recognized_faces': [{'confidence': 0.4004587780332224, 'name': 'Mar LUar'}], 'status': 'success', 'timestamp': '2025-09-03T09:09:12.110195', 'total_time_ms': 2357, 'unknown_faces': 0}
+2025-09-03 09:09:12,111 - __main__ - INFO - ✅ Known person recognized: Mar LUar (40.05%)
+2025-09-03 09:09:13,440 - __main__ - INFO - Telegram notification sent for Mar LUar
+2025-09-03 09:09:13,465 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:10:04,261 - __main__ - INFO - 🚨 Motion detected! Starting face recognition process...
+2025-09-03 09:10:04,356 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:10:06,734 - __main__ - INFO - Face recognition response: {'faces_detected': 0, 'filename': 'esp32cam_20250903_091004_360906.jpg', 'processing_time_ms': 2372, 'recognized_faces': [], 'status': 'success', 'timestamp': '2025-09-03T09:10:06.733829', 'total_time_ms': 2374, 'unknown_faces': 0}
+2025-09-03 09:10:06,734 - __main__ - INFO - ℹ️ No faces detected in motion
+2025-09-03 09:10:06,758 - __main__ - ERROR - Failed to send motion response: HTTP 500
+2025-09-03 09:10:09,455 - __main__ - INFO - 🛑 Stopping ESP32 bridge service...
+2025-09-03 09:25:01,691 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 09:25:01,691 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 09:25:01,691 - __main__ - INFO - ==================================================
+2025-09-03 09:25:01,691 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 09:25:01,738 - __main__ - INFO - ESP32 connection check: HTTP 200
+2025-09-03 09:25:01,739 - __main__ - INFO -    ESP32: ✅ Connected
+2025-09-03 09:25:01,739 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 09:25:01,740 - __main__ - ERROR - Face recognition server connection failed: HTTPConnectionPool(host='127.0.0.1', port=5003): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7ee0b6af6390>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-09-03 09:25:01,740 - __main__ - INFO -    Face Recognition: ❌ Failed
+2025-09-03 09:25:01,740 - __main__ - INFO - 3. Testing frame capture...
+2025-09-03 09:25:01,876 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 09:25:01,877 - __main__ - INFO -    Frame Capture: ✅ Success
+2025-09-03 09:25:01,877 - __main__ - INFO -    Frame size: (480, 640, 3)
+2025-09-03 09:25:01,877 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 09:25:02,979 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 09:25:02,980 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 09:25:02,981 - __main__ - INFO - ==================================================
+2025-09-03 09:25:02,981 - __main__ - INFO - ❌ Integration test failed. Please fix configuration issues.
+2025-09-03 20:50:26,842 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 20:50:26,843 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 20:50:26,843 - __main__ - INFO - ==================================================
+2025-09-03 20:50:26,843 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 20:50:31,851 - __main__ - ERROR - ESP32 connection failed: HTTPConnectionPool(host='192.168.1.12', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<urllib3.connection.HTTPConnection object at 0x7e990dff0cb0>, 'Connection to 192.168.1.12 timed out. (connect timeout=5)'))
+2025-09-03 20:50:31,851 - __main__ - INFO -    ESP32: ❌ Failed
+2025-09-03 20:50:31,851 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 20:50:31,855 - __main__ - INFO - Face recognition server check: HTTP 200
+2025-09-03 20:50:31,856 - __main__ - INFO -    Face Recognition: ✅ Connected
+2025-09-03 20:50:31,856 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 20:50:32,944 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 20:50:32,946 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 20:50:32,946 - __main__ - INFO - ==================================================
+2025-09-03 20:50:32,946 - __main__ - INFO - ❌ Integration test failed. Please fix configuration issues.
+2025-09-03 22:38:30,645 - __main__ - INFO - ESP32 Stream Bridge initialized
+2025-09-03 22:38:30,645 - __main__ - INFO - 🧪 Testing ESP32 Security System Integration
+2025-09-03 22:38:30,646 - __main__ - INFO - ==================================================
+2025-09-03 22:38:30,646 - __main__ - INFO - 1. Testing ESP32 connection...
+2025-09-03 22:38:30,692 - __main__ - INFO - ESP32 connection check: HTTP 200
+2025-09-03 22:38:30,692 - __main__ - INFO -    ESP32: ✅ Connected
+2025-09-03 22:38:30,693 - __main__ - INFO - 2. Testing face recognition server...
+2025-09-03 22:38:30,694 - __main__ - ERROR - Face recognition server connection failed: HTTPConnectionPool(host='127.0.0.1', port=5003): Max retries exceeded with url: /health (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x79db57b003b0>: Failed to establish a new connection: [Errno 111] Connection refused'))
+2025-09-03 22:38:30,695 - __main__ - INFO -    Face Recognition: ❌ Failed
+2025-09-03 22:38:30,695 - __main__ - INFO - 3. Testing frame capture...
+2025-09-03 22:38:30,729 - __main__ - INFO - Successfully captured frame from ESP32
+2025-09-03 22:38:30,730 - __main__ - INFO -    Frame Capture: ✅ Success
+2025-09-03 22:38:30,730 - __main__ - INFO -    Frame size: (480, 640, 3)
+2025-09-03 22:38:30,730 - __main__ - INFO - 4. Testing Telegram notification...
+2025-09-03 22:38:31,997 - __main__ - INFO - Telegram notification sent for Test User
+2025-09-03 22:38:31,999 - __main__ - INFO -    Telegram: ✅ Sent
+2025-09-03 22:38:31,999 - __main__ - INFO - ==================================================
+2025-09-03 22:38:31,999 - __main__ - INFO - ❌ Integration test failed. Please fix configuration issues.
+2025-09-03 22:47:21,298 - esp32_stream_bridge - INFO - ESP32 Stream Bridge initialized
+2025-09-03 22:47:22,630 - esp32_stream_bridge - INFO - Telegram notification sent for Configuration Test

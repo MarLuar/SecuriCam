@@ -23,11 +23,14 @@ public class SettingsActivity extends AppCompatActivity {
     private TextInputEditText editPoliceNumber;
     private TextInputEditText editOwnerTelegramChatId;
     private TextInputEditText editPoliceTelegramChatId;
+    private TextInputEditText editAttendanceServerUrl;
     private Switch switchTelegramEnabled;
     private Switch switchRebootAfterWifi;
     private Spinner spinnerAutoStopTimer;
     private Button buttonSave;
     private Button buttonTestConnection;
+    private Button buttonTestAttendanceServer;
+    private Button buttonResetAttendanceServer;
     private Button buttonUpdateEsp32;
 
     @Override
@@ -53,11 +56,14 @@ public class SettingsActivity extends AppCompatActivity {
         editPoliceNumber = findViewById(R.id.editPoliceNumber);
         editOwnerTelegramChatId = findViewById(R.id.editOwnerTelegramChatId);
         editPoliceTelegramChatId = findViewById(R.id.editPoliceTelegramChatId);
+        editAttendanceServerUrl = findViewById(R.id.editAttendanceServerUrl);
         switchTelegramEnabled = findViewById(R.id.switchTelegramEnabled);
         switchRebootAfterWifi = findViewById(R.id.switchRebootAfterWifi);
         spinnerAutoStopTimer = findViewById(R.id.spinnerAutoStopTimer);
         buttonSave = findViewById(R.id.buttonSave);
         buttonTestConnection = findViewById(R.id.buttonTestConnection);
+        buttonTestAttendanceServer = findViewById(R.id.buttonTestAttendanceServer);
+        buttonResetAttendanceServer = findViewById(R.id.buttonResetAttendanceServer);
         buttonUpdateEsp32 = findViewById(R.id.buttonUpdateEsp32);
         
         // Set up auto-stop timer spinner
@@ -74,6 +80,8 @@ public class SettingsActivity extends AppCompatActivity {
     private void setupClickListeners() {
         buttonSave.setOnClickListener(v -> saveSettings());
         buttonTestConnection.setOnClickListener(v -> testConnection());
+        buttonTestAttendanceServer.setOnClickListener(v -> testAttendanceServer());
+        buttonResetAttendanceServer.setOnClickListener(v -> resetAttendanceServer());
         buttonUpdateEsp32.setOnClickListener(v -> updateEsp32Settings());
         
         // Note: Camera Settings button can be added to the layout later
@@ -84,13 +92,14 @@ public class SettingsActivity extends AppCompatActivity {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
         
         // Load basic settings from local storage first
-        editEsp32Ip.setText(prefs.getString("esp32_ip", "172.20.10.2"));
+        editEsp32Ip.setText(prefs.getString("esp32_ip", "10.210.171.192"));
         editWifiSsid.setText(prefs.getString("wifi_ssid", ""));
         editWifiPassword.setText(prefs.getString("wifi_password", ""));
         editOwnerNumber.setText(prefs.getString("owner_number", "+1234567890"));
         editPoliceNumber.setText(prefs.getString("police_number", "+0987654321"));
         editOwnerTelegramChatId.setText(prefs.getString("owner_telegram_chat_id", ""));
         editPoliceTelegramChatId.setText(prefs.getString("police_telegram_chat_id", ""));
+        editAttendanceServerUrl.setText(prefs.getString("attendance_server_url", "http://192.168.0.100:5003"));
         switchTelegramEnabled.setChecked(prefs.getBoolean("telegram_enabled", true));
         switchRebootAfterWifi.setChecked(prefs.getBoolean("reboot_after_wifi", false));
         
@@ -114,6 +123,7 @@ public class SettingsActivity extends AppCompatActivity {
         String policeNumber = editPoliceNumber.getText().toString().trim();
         String ownerTelegramChatId = editOwnerTelegramChatId.getText().toString().trim();
         String policeTelegramChatId = editPoliceTelegramChatId.getText().toString().trim();
+        String attendanceServerUrl = editAttendanceServerUrl.getText().toString().trim();
         boolean telegramEnabled = switchTelegramEnabled.isChecked();
         boolean rebootAfterWifi = switchRebootAfterWifi.isChecked();
         
@@ -133,6 +143,7 @@ public class SettingsActivity extends AppCompatActivity {
         editor.putString("police_number", policeNumber);
         editor.putString("owner_telegram_chat_id", ownerTelegramChatId);
         editor.putString("police_telegram_chat_id", policeTelegramChatId);
+        editor.putString("attendance_server_url", attendanceServerUrl);
         editor.putBoolean("telegram_enabled", telegramEnabled);
         editor.putBoolean("reboot_after_wifi", rebootAfterWifi);
         
@@ -142,8 +153,13 @@ public class SettingsActivity extends AppCompatActivity {
         
         editor.apply();
         
-        // Show local save success first
-        Toast.makeText(this, "Settings saved locally. Updating ESP32...", Toast.LENGTH_SHORT).show();
+        // Show local save success first including attendance server URL
+        String confirmationMessage = "Settings saved locally";
+        if (!attendanceServerUrl.isEmpty()) {
+            confirmationMessage += "\n🎓 Attendance Server: " + attendanceServerUrl;
+        }
+        confirmationMessage += "\nUpdating ESP32...";
+        Toast.makeText(this, confirmationMessage, Toast.LENGTH_LONG).show();
         
         // Update ESP32 with new Telegram settings
         updateTelegramSettingsOnEsp32(esp32Ip, ownerTelegramChatId, policeTelegramChatId, telegramEnabled);
@@ -170,6 +186,87 @@ public class SettingsActivity extends AppCompatActivity {
         testEndpoint(esp32Ip, "/live", "Live stream");
         testEndpoint(esp32Ip, "/feed", "Camera feed");
         testEndpoint(esp32Ip, "/", "Root page");
+    }
+    
+    private void testAttendanceServer() {
+        String attendanceServerUrl = editAttendanceServerUrl.getText().toString().trim();
+        
+        if (attendanceServerUrl.isEmpty()) {
+            Toast.makeText(this, "Please enter attendance server URL first", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        
+        // Check if URL looks wrong (common mistake: .0.2 instead of .0.100)
+        if (attendanceServerUrl.contains("192.168.0.2")) {
+            Toast.makeText(this, "⚠️ URL contains 192.168.0.2 - did you mean 192.168.0.100?", Toast.LENGTH_LONG).show();
+        }
+        
+        // First save the URL before testing
+        SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.putString("attendance_server_url", attendanceServerUrl);
+        editor.apply();
+        
+        // Test attendance server endpoints
+        Toast.makeText(this, "🎓 Testing: " + attendanceServerUrl, Toast.LENGTH_SHORT).show();
+        
+        // Test main endpoints
+        testAttendanceEndpoint(attendanceServerUrl, "/api/security/stats", "Stats endpoint");
+        testAttendanceEndpoint(attendanceServerUrl, "/", "Root endpoint");
+        testAttendanceEndpoint(attendanceServerUrl, "/health", "Health check");
+    }
+    
+    private void resetAttendanceServer() {
+        // Clear the attendance server URL field
+        editAttendanceServerUrl.setText("");
+        
+        // Remove the attendance server URL from SharedPreferences
+        SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.remove("attendance_server_url");
+        editor.apply();
+        
+        // Show confirmation
+        Toast.makeText(this, "🎓 Attendance Server URL cleared!", Toast.LENGTH_SHORT).show();
+    }
+    
+    private void testAttendanceEndpoint(String baseUrl, String endpoint, String description) {
+        OkHttpClient client = new OkHttpClient();
+        String fullUrl = baseUrl + endpoint;
+        
+        Request request = new Request.Builder()
+                .url(fullUrl)
+                .addHeader("X-API-Key", "esp32-security-system-api-key-2024")
+                .build();
+                
+        client.newCall(request).enqueue(new Callback() {
+            @Override
+            public void onFailure(Call call, IOException e) {
+                runOnUiThread(() -> Toast.makeText(SettingsActivity.this, 
+                    "🎓 " + description + " failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+            }
+            
+            @Override
+            public void onResponse(Call call, Response response) throws IOException {
+                final String responseBody = response.body() != null ? response.body().string() : "No content";
+                runOnUiThread(() -> {
+                    if (response.isSuccessful()) {
+                        String message = "🎓 " + description + " successful! (" + response.code() + ")";
+                        if (endpoint.equals("/api/security/stats")) {
+                            // Show some stats info if available
+                            String preview = responseBody.length() > 100 ? 
+                                responseBody.substring(0, 100) + "..." : responseBody;
+                            message += "\nResponse: " + preview;
+                        }
+                        Toast.makeText(SettingsActivity.this, message, Toast.LENGTH_LONG).show();
+                    } else {
+                        Toast.makeText(SettingsActivity.this, 
+                            "🎓 " + description + " failed: HTTP " + response.code(), Toast.LENGTH_LONG).show();
+                    }
+                });
+                response.close();
+            }
+        });
     }
     
     private void testEndpoint(String ip, String endpoint, String description) {

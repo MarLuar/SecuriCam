@@ -89,7 +89,7 @@ public class CameraSettingsActivity extends AppCompatActivity {
         
         // Get ESP32 IP
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
         
         // Initialize HTTP client
         client = new OkHttpClient();

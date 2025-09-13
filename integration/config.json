@@ -1,0 +1,88 @@
+{
+  "system_name": "ESP32 Security System with Face Recognition",
+  "version": "1.0.0",
+  
+  "esp32": {
+    "ip_address": "10.210.171.192",
+    "stream_port": 81,
+    "api_port": 80,
+    "description": "ESP32-CAM security device with PIR motion detection",
+    "endpoints": {
+      "stream": "http://10.210.171.192:81/stream",
+      "capture": "http://10.210.171.192/capture",
+      "motion_alert": "http://10.210.171.192/motion_alert",
+      "motion_response": "http://10.210.171.192/motion_response"
+    }
+  },
+  
+  "face_recognition_server": {
+    "url": "http://127.0.0.1:5003",
+    "api_key": "test-laptop-key-123",
+    "description": "Facial recognition server with Telegram integration",
+    "endpoints": {
+      "health": "/health",
+      "upload": "/upload",
+      "security_identify": "/api/security/identify_esp32",
+      "security_status": "/api/security/status",
+      "security_alerts": "/api/security/alerts"
+    }
+  },
+  
+  "telegram": {
+    "bot_token": "8465944909:AAHg7ml4qZ6oWX6NfVoo0jZvbrC1b6sV5Vg",
+    "chat_id": "8331916929",
+    "police_chat_id": "6629814050",
+    "enabled": true,
+    "notify_police_on_unknown": true,
+    "message_format": {
+      "known_person": "🚨 *ESP32 Security Alert*\\n\\n👤 **{name}** has arrived\\n🕐 Time: {time}\\n🏠 Location: ESP32 Security Camera\\n🎯 Confidence: {confidence}",
+      "unknown_person": "🚨 *ESP32 Security Alert*\\n\\n⚠️ **Unknown Person** detected\\n🕐 Time: {time}\\n🏠 Location: ESP32 Security Camera\\n🔴 Alert Level: HIGH",
+      "police_alert": "🚨 **POLICE ALERT** 🚨\\n\\n⚠️ **UNKNOWN INTRUDER DETECTED**\\n🕐 Time: {time}\\n📍 Location: ESP32 Security Camera System\\n🔴 Threat Level: HIGH\\n\\n⚡ Immediate response may be required\\n📱 Contact property owner if needed"
+    }
+  },
+  
+  "integration_settings": {
+    "polling_interval_seconds": 2,
+    "recognition_cooldown_seconds": 30,
+    "timeout_seconds": 30,
+    "max_retries": 3,
+    "enable_logging": true,
+    "log_level": "INFO",
+    "auto_respond_to_esp32": true,
+    "save_security_images": true
+  },
+  
+  "security_levels": {
+    "authorized": {
+      "alert_level": "low",
+      "trigger_alarm": false,
+      "send_notification": true,
+      "description": "Known person detected"
+    },
+    "intruder": {
+      "alert_level": "high",
+      "trigger_alarm": true,
+      "send_notification": true,
+      "description": "Unknown person detected"
+    },
+    "no_person": {
+      "alert_level": "none",
+      "trigger_alarm": false,
+      "send_notification": false,
+      "description": "Motion without person detection"
+    },
+    "error": {
+      "alert_level": "medium",
+      "trigger_alarm": false,
+      "send_notification": true,
+      "description": "System error during recognition"
+    }
+  },
+  
+  "network_settings": {
+    "wifi_ssid": "Redmi Note 13",
+    "connection_timeout_seconds": 10,
+    "request_timeout_seconds": 30,
+    "max_concurrent_connections": 5
+  }
+}

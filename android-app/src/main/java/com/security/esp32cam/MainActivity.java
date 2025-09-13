@@ -219,7 +219,7 @@ private OkHttpClient httpClient;
 
         // Get ESP32 IP from saved settings - default to working camera IP
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
 
         // Use the working live stream endpoint directly
         loadWorkingLiveStream(esp32Ip);
@@ -288,7 +288,7 @@ private OkHttpClient httpClient;
 // Identify current person via Attendance server (menu action)
     private void identifyViaAttendance() {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
         Toast.makeText(this, "🔎 Identifying via Attendance...", Toast.LENGTH_SHORT).show();
         integrationClient.identifyCurrentFromEsp32(esp32Ip, new Callback() {
             @Override public void onFailure(Call call, java.io.IOException e) {
@@ -506,7 +506,7 @@ private OkHttpClient httpClient;
      */
     private void sendRecordingCommand(String command) {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
 
         String url = "http://" + esp32Ip + "/control?var=" + command + "&val=1";
 
@@ -727,7 +727,7 @@ private OkHttpClient httpClient;
      */
     private void checkMotionStatus() {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
 
         // Use the /motion_alert endpoint that actually exists in ESP32 firmware
         String url = "http://" + esp32Ip + "/motion_alert";
@@ -864,7 +864,7 @@ updateMotionDetectionUI(true);
      */
     private void clearMotionAlertOnESP32() {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
         
         // The motion alert is automatically cleared by the motion_response endpoint
         // No separate clear endpoint is needed - this is handled by sendDecisionToESP32()
@@ -1033,7 +1033,7 @@ updateMotionDetectionUI(true);
      */
     private void checkDebugStatus() {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
         
         String url = "http://" + esp32Ip + "/debug_status";
         
@@ -1190,7 +1190,7 @@ updateMotionDetectionUI(true);
      */
     private void sendDecisionToESP32(boolean isKnown) {
         SharedPreferences prefs = getSharedPreferences("ESP32Settings", MODE_PRIVATE);
-        String esp32Ip = prefs.getString("esp32_ip", "172.20.10.2");
+        String esp32Ip = prefs.getString("esp32_ip", "10.210.171.192");
         
         // Create JSON payload
         String jsonPayload = "{\"known\":" + isKnown + "}";
